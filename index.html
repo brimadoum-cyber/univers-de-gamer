@@ -1,524 +1,694 @@
-
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10131b">
-<meta name="description" content="Univers de Gamer - Vente de consoles PlayStation à Bobo-Dioulasso.">
-<title>Univers de Gamer | Boutique Gaming</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10131b" />
+  <meta name="description" content="Univers de Gamer - Vente de consoles PlayStation à Bobo-Dioulasso. Jeux en boutique" />
+  <title>Univers de Gamer | Jeux en boutique</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --carte: #171e29;
+      --gold: #d9a66d;
+      --blanc: #f5f6fa;
+      --muet: #aab4c4;
+      --vert: #20c767;
+    }
 
-<style>
-:root {
-  --bg:#0b0e14;
-  --card:#171e29;
-  --gold:#d9a66d;
-  --white:#f5f6fa;
-  --muted:#aab4c4;
-  --green:#20c767;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-  line-height:1.6;
-}
-a{text-decoration:none;color:inherit}
-.container{width:min(1100px,92%);margin:auto}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* HEADER */
-header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:#101722;
-  border-bottom:1px solid #303846;
-}
-nav{
-  min-height:72px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-}
-.brand{font-size:19px;font-weight:900}
-.brand span{color:var(--gold)}
-.links{display:flex;gap:22px;font-size:14px}
-.links a:hover{color:var(--gold)}
-.menu{
-  display:none;
-  padding:9px 13px;
-  border:1px solid #444;
-  color:white;
-  background:var(--card);
-  border-radius:8px;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-/* BOUTONS */
-.btn{
-  display:inline-block;
-  padding:13px 20px;
-  border-radius:10px;
-  font-weight:bold;
-  text-align:center;
-  transition:.2s;
-}
-.btn:hover{transform:translateY(-2px)}
-.gold{background:var(--gold);color:#17110b}
-.whatsapp{background:var(--green);color:#062b16}
+    body {
+      background-color: var(--bg);
+      color: var(--blanc);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
 
-/* HERO */
-.hero{
-  padding:80px 0;
-  text-align:center;
-  background:radial-gradient(circle at top,#344158,#0b0e14 70%);
-}
-.hero .label{
-  display:inline-block;
-  color:var(--gold);
-  border:1px solid #795b38;
-  padding:7px 15px;
-  border-radius:30px;
-  font-size:13px;
-}
-.hero h1{
-  font-size:clamp(38px,7vw,65px);
-  line-height:1.12;
-  margin:20px 0;
-}
-.hero h1 span{color:var(--gold)}
-.hero p{
-  max-width:620px;
-  margin:15px auto;
-  color:var(--muted);
-  font-size:17px;
-}
-.hero-actions{margin-top:25px}
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-/* SECTIONS */
-section{padding:60px 0}
-.heading{text-align:center;margin-bottom:30px}
-.heading h2{font-size:32px}
-.heading p{color:var(--muted);margin-top:8px}
-.gold-text{color:var(--gold)}
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
 
-/* CATALOGUE */
-.catalog{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-.card{
-  background:var(--card);
-  border:1px solid #303846;
-  border-radius:17px;
-  overflow:hidden;
-  transition:.25s;
-}
-.card:hover{
-  transform:translateY(-5px);
-  border-color:var(--gold);
-}
-.product-img{
-  height:230px;
-  background:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-}
-.product-img img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  padding:12px;
-}
-.card-content{padding:20px}
-.card h3{font-size:21px}
-.tag{
-  display:inline-block;
-  color:var(--gold);
-  font-size:11px;
-  border:1px solid #795b38;
-  padding:4px 9px;
-  border-radius:20px;
-  margin:8px 0;
-}
-.price{
-  color:var(--gold);
-  font-size:24px;
-  font-weight:900;
-  margin:10px 0;
-}
-.card p{
-  color:var(--muted);
-  font-size:14px;
-  min-height:45px;
-}
-.card .btn{
-  display:block;
-  margin-top:17px;
-}
+    .hidden {
+      display: none;
+    }
 
-/* AVANTAGES */
-.features{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-.feature{
-  background:var(--card);
-  border:1px solid #303846;
-  padding:24px;
-  border-radius:15px;
-}
-.feature h3{margin:10px 0}
-.feature p{color:var(--muted);font-size:14px}
-.feature-icon{font-size:30px}
+    /* EN-TÊTE */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: #101722;
+      border-bottom: 1px solid #303846;
+    }
 
-/* CONTACT */
-.contact{
-  background:linear-gradient(135deg,#222e40,#151b26);
-  border:1px solid #4b3c2b;
-  padding:40px 25px;
-  border-radius:20px;
-  text-align:center;
-}
-.contact p{color:var(--muted);margin:12px 0}
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
+      position: relative;
+    }
 
-/* FOOTER */
-footer{
-  padding:30px 0 85px;
-  border-top:1px solid #303846;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-}
-.float{
-  position:fixed;
-  bottom:20px;
-  right:18px;
-  width:58px;
-  height:58px;
-  background:var(--green);
-  color:#062b16;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  font-size:28px;
-  z-index:30;
-  box-shadow:0 5px 20px #0008;
-}
+    .brand {
+      font-size: 19px;
+      font-weight: 900;
+    }
 
-/* FILTRES */
-.filters{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:9px;
-  margin-bottom:25px;
-}
-.filter{
-  border:1px solid #444;
-  color:white;
-  background:var(--card);
-  border-radius:30px;
-  padding:9px 16px;
-  cursor:pointer;
-}
-.filter.active{
-  background:var(--gold);
-  color:#17110b;
-}
-.card[hidden]{display:none}
+    .brand span {
+      color: var(--gold);
+    }
 
-/* RESPONSIVE ANDROID */
-@media(max-width:800px){
-  .catalog{grid-template-columns:repeat(2,1fr)}
-  .features{grid-template-columns:1fr}
-}
-@media(max-width:550px){
-  .links{
-    display:none;
-    position:absolute;
-    top:72px;
-    left:0;
-    width:100%;
-    background:#101722;
-    padding:20px;
-    flex-direction:column;
-  }
-  .links.open{display:flex}
-  .menu{display:block}
-  .catalog{grid-template-columns:1fr}
-  .hero{padding:55px 0}
-  .hero h1{font-size:42px}
-  .hero-actions .btn{display:block;margin:10px 0}
-  section{padding:45px 0}
-  .heading h2{font-size:27px}
-}
-</style>
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .menu-btn {
+      display: none;
+      padding: 9px 13px;
+      border: 1px solid #444;
+      color: var(--blanc);
+      background-color: var(--carte);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* BOUTONS */
+    .btn {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      text-align: center;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn.gold {
+      background-color: var(--gold);
+      color: #17110b;
+    }
+
+    .btn.whatsapp {
+      background-color: var(--vert);
+      color: #062b16;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 80px 0;
+      text-align: center;
+      background: radial-gradient(circle at top, #344158, #0b0e14 70%);
+    }
+
+    .hero .badge {
+      display: inline-block;
+      color: var(--gold);
+      border: 1px solid #795b38;
+      padding: 7px 15px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 7vw, 65px);
+      line-height: 1.12;
+      margin: 20px 0;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 15px auto;
+      color: var(--muet);
+      font-size: 17px;
+    }
+
+    .hero-actions {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .location-note {
+      margin-top: 18px;
+      font-size: 14px;
+      color: var(--muet);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 60px 0;
+    }
+
+    .heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .heading h2 {
+      font-size: 32px;
+    }
+
+    .heading p {
+      color: var(--muet);
+      margin-top: 8px;
+    }
+
+    .gold-text {
+      color: var(--gold);
+    }
+
+    /* FILTRES */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 25px;
+    }
+
+    .filter {
+      border: 1px solid #444;
+      color: var(--blanc);
+      background-color: var(--carte);
+      border-radius: 30px;
+      padding: 9px 16px;
+      cursor: pointer;
+    }
+
+    .filter.active {
+      background-color: var(--gold);
+      color: #17110b;
+      border-color: var(--gold);
+      font-weight: bold;
+    }
+
+    /* CATALOGUE */
+    .catalogue {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background-color: var(--carte);
+      border: 1px solid #303846;
+      border-radius: 17px;
+      overflow: hidden;
+      transition: 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .product-img {
+      height: 230px;
+      background-color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    .product-img img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .card-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card h3 {
+      font-size: 21px;
+    }
+
+    .tag {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 11px;
+      border: 1px solid #795b38;
+      padding: 4px 9px;
+      border-radius: 20px;
+      margin: 8px 0;
+      width: fit-content;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muet);
+      font-size: 14px;
+      min-height: 45px;
+    }
+
+    .card .btn {
+      display: block;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .stock-note {
+      text-align: center;
+      color: var(--muet);
+      margin-top: 22px;
+      font-size: 13px;
+    }
+
+    /* AVANTAGES */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      background-color: var(--carte);
+      border: 1px solid #303846;
+      padding: 24px;
+      border-radius: 15px;
+    }
+
+    .feature h3 {
+      margin: 10px 0;
+    }
+
+    .feature p {
+      color: var(--muet);
+      font-size: 14px;
+    }
+
+    .feature-icon {
+      font-size: 30px;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: linear-gradient(135deg, #222e40, #151b26);
+      border: 1px solid #4b3c2b;
+      padding: 40px 25px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .contact p {
+      color: var(--muet);
+      margin: 12px 0 20px;
+    }
+
+    .contact .location-note {
+      margin-top: 20px;
+    }
+
+    /* PIED DE PAGE */
+    footer {
+      padding: 30px 0 85px;
+      border-top: 1px solid #303846;
+      text-align: center;
+      color: var(--muet);
+      font-size: 13px;
+    }
+
+    .floating {
+      position: fixed;
+      bottom: 20px;
+      right: 18px;
+      width: 58px;
+      height: 58px;
+      background-color: var(--vert);
+      color: #062b16;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      z-index: 30;
+      box-shadow: 0 5px 20px #0008;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 800px) {
+      .catalogue,
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 550px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background-color: #101722;
+        padding: 20px;
+        flex-direction: column;
+        border-bottom: 1px solid #303846;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .catalogue,
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 55px 0;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .hero-actions .btn {
+        display: block;
+        margin: 10px 0;
+      }
+
+      section {
+        padding: 45px 0;
+      }
+
+      .heading h2 {
+        font-size: 27px;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">🎮 UNIVERS <span>DE GAMER</span></a>
+      <button type="button" class="menu-btn" id="menuBtn">☰ Menu</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#accueil">Accueil</a>
+        <a href="#catalogue">Nos consoles</a>
+        <a href="#avantages">Avantages</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-<div class="container">
-<nav>
-  <div class="brand">🎮 UNIVERS <span>DE GAMER</span></div>
-  <button class="menu" id="menuBtn">☰ Menu</button>
-  <div class="links" id="navLinks">
-    <a href="#accueil">Accueil</a>
-    <a href="#catalogue">Nos consoles</a>
-    <a href="#avantages">Avantages</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
-</div>
-</header>
+  <main>
+    <!-- ACCUEIL -->
+    <section class="hero" id="accueil">
+      <div class="container">
+        <span class="badge">🎮 GAMING • CONSOLES • PASSION</span>
+        <h1>Bienvenue dans<br /><span>Univers de Gamer</span></h1>
+        <p>
+          Découvrez notre sélection de consoles PlayStation. Choisissez votre modèle préféré et
+          commandez facilement directement sur WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalogue" class="btn gold">Découvrir les consoles</a>
+          <a
+            href="https://wa.me/22660489683?text=Bonjour%20Univers%20de%20Gamer"
+            target="_blank"
+            rel="noopener"
+            class="btn whatsapp"
+          >
+            Commander sur WhatsApp
+          </a>
+        </div>
+        <p class="location-note">📍 Sarfalao, Bobo-Dioulasso, Burkina Faso</p>
+      </div>
+    </section>
 
-<main>
+    <!-- CATALOGUE -->
+    <section id="catalogue">
+      <div class="container">
+        <div class="heading">
+          <span class="gold-text">NOTRE BOUTIQUE</span>
+          <h2>Nos consoles PlayStation</h2>
+          <p>Choisissez votre console et contactez-nous pour commander.</p>
+        </div>
 
-<!-- ACCUEIL -->
-<section class="hero" id="accueil">
-<div class="container">
-  <span class="label">🎮 GAMING • CONSOLES • PASSION</span>
-  <h1>Bienvenue dans<br><span>Univers de Gamer</span></h1>
-  <p>
-    Découvrez notre sélection de consoles PlayStation.
-    Choisissez votre modèle préféré et commandez facilement
-    directement sur WhatsApp.
-  </p>
-  <div class="hero-actions">
-    <a class="btn gold" href="#catalogue">Découvrir les consoles ↓</a>
-    <a class="btn whatsapp" href="https://wa.me/22660489683?text=Bonjour%20Univers%20de%20Gamer">
-      Commander sur WhatsApp ↗
-    </a>
-  </div>
-  <p>📍 Sarfalao, Bobo-Dioulasso, Burkina Faso</p>
-</div>
-</section>
+        <div class="filters">
+          <button type="button" class="filter active" data-filter="all">Toutes</button>
+          <button type="button" class="filter" data-filter="ps2">PS2</button>
+          <button type="button" class="filter" data-filter="ps3">PS3</button>
+          <button type="button" class="filter" data-filter="ps4">PS4</button>
+          <button type="button" class="filter" data-filter="ps5">PS5</button>
+        </div>
 
-<!-- CATALOGUE -->
-<section id="catalogue">
-<div class="container">
+        <div class="catalogue">
+          <!-- PS2 -->
+          <article class="card" data-category="ps2">
+            <div class="product-img">
+              <img
+                src="https://assets.pawnamerica.com/ProductImages/25121054497/25a7034d-d88c-416d-8390-a814b141bf2f.jpg"
+                alt="Console Sony PlayStation 2"
+              />
+            </div>
+            <div class="card-content">
+              <h3>PlayStation 2</h3>
+              <span class="tag">CLASSIQUE</span>
+              <div class="price">45 000 FCFA</div>
+              <p>Retrouvez les jeux légendaires de la PlayStation 2.</p>
+              <a
+                href="#"
+                class="btn whatsapp order"
+                data-product="Playstation 2"
+                data-price="45 000 FCFA"
+              >
+                Commander
+              </a>
+            </div>
+          </article>
 
-<div class="heading">
-  <span class="gold-text">NOTRE BOUTIQUE</span>
-  <h2>Nos consoles PlayStation</h2>
-  <p>Choisissez votre console et contactez-nous pour commander.</p>
-</div>
+          <!-- PS3 SLIM -->
+          <article class="card" data-category="ps3">
+            <div class="product-img">
+              <img
+                src="https://images-cdn.ubuy.co.in/6511f565ee53378f-sony-playstation-3-slim-120gb-black.jpg"
+                alt="Console Sony PlayStation 3 Slim"
+              />
+            </div>
+            <div class="card-content">
+              <h3>PlayStation 3 Slim</h3>
+              <span class="tag">SLIM</span>
+              <div class="price">85 000 FCFA</div>
+              <p>Profitez d'une grande bibliothèque de jeux PS3.</p>
+              <a
+                href="#"
+                class="btn whatsapp order"
+                data-product="Playstation 3 Slim"
+                data-price="85 000 FCFA"
+              >
+                Commander
+              </a>
+            </div>
+          </article>
 
-<div class="filters">
-  <button class="filter active" data-filter="all">Toutes</button>
-  <button class="filter" data-filter="ps2">PS2</button>
-  <button class="filter" data-filter="ps3">PS3</button>
-  <button class="filter" data-filter="ps4">PS4</button>
-  <button class="filter" data-filter="ps5">PS5</button>
-</div>
+          <!-- PS4 -->
+          <article class="card" data-category="ps4">
+            <div class="product-img">
+              <img
+                src="https://simg.marwin.kz/media/catalog/product/cache/41deb699a7fe0a62a8915debbb0442c/migrated/article/19764/46_tn3.jpg"
+                alt="Console Sony PlayStation 4"
+              />
+            </div>
+            <div class="card-content">
+              <h3>PlayStation 4</h3>
+              <span class="tag">POPULAIRE</span>
+              <div class="price">200 000 FCFA</div>
+              <p>Découvrez les grands jeux de la génération PS4.</p>
+              <a
+                href="#"
+                class="btn whatsapp order"
+                data-product="Playstation 4"
+                data-price="200 000 FCFA"
+              >
+                Commander
+              </a>
+            </div>
+          </article>
 
-<div class="catalog">
+          <!-- PS4 PRO -->
+          <article class="card" data-category="ps4">
+            <div class="product-img">
+              <img
+                src="https://simg.marwin.kz/media/catalog/product/cache/41deb699a7fe0a62a8915debbb0442c/migrated/articles/1085/10857444/1213-sony-playstation-5-pro.jpg"
+                alt="Console Sony PlayStation 4 Pro"
+              />
+            </div>
+            <div class="card-content">
+              <h3>PlayStation 4 Pro</h3>
+              <span class="tag">VERSION PRO</span>
+              <div class="price">250 000 FCFA</div>
+              <p>Une version plus puissante pour profiter de vos jeux.</p>
+              <a
+                href="#"
+                class="btn whatsapp order"
+                data-product="Playstation 4 Pro"
+                data-price="250 000 FCFA"
+              >
+                Commander
+              </a>
+            </div>
+          </article>
 
-<!-- PS2 -->
-<article class="card" data-category="ps2">
-  <div class="product-img">
-    <img src="https://assets.pawnamerica.com/ProductImages/25121054497/25a7034d-d88c-416d-8390-a814b141bf2f.jpg"
-    alt="Console Sony PlayStation 2">
-  </div>
-  <div class="card-content">
-    <h3>PlayStation 2</h3>
-    <span class="tag">CLASSIQUE</span>
-    <div class="price">45 000 FCFA</div>
-    <p>Retrouvez les jeux légendaires de la PlayStation 2.</p>
-    <a class="btn whatsapp order" href="#" data-product="PlayStation 2" data-price="45 000 FCFA">Commander ↗</a>
-  </div>
-</article>
+          <!-- PS5 PRO -->
+          <article class="card" data-category="ps5">
+            <div class="product-img">
+              <img
+                src="https://img.pccomponentes.com/articles/1085/10857444/1213-sony-playstation-5-pro-af431dc4-ccae-48cb-be4e-a9f19974d7d2.jpg"
+                alt="Console Sony PlayStation 5 Pro"
+              />
+            </div>
+            <div class="card-content">
+              <h3>PlayStation 5 Pro</h3>
+              <span class="tag">NOUVELLE GÉNÉRATION</span>
+              <div class="price">550 000 FCFA</div>
+              <p>Découvrez une expérience gaming de nouvelle génération.</p>
+              <a
+                href="#"
+                class="btn whatsapp order"
+                data-product="Playstation 5 Pro"
+                data-price="550 000 FCFA"
+              >
+                Commander
+              </a>
+            </div>
+          </article>
+        </div>
 
-<!-- PS3 SLIM -->
-<article class="card" data-category="ps3">
-  <div class="product-img">
-    <img src="https://images-cdn.ubuy.co.in/65115f65effc701a9e53378f-sony-playstation-3-slim-120gb-black.jpg"
-    alt="Console Sony PlayStation 3 Slim">
-  </div>
-  <div class="card-content">
-    <h3>PlayStation 3 Slim</h3>
-    <span class="tag">SLIM</span>
-    <div class="price">85 000 FCFA</div>
-    <p>Profitez d'une grande bibliothèque de jeux PS3.</p>
-    <a class="btn whatsapp order" href="#" data-product="PlayStation 3 Slim" data-price="85 000 FCFA">Commander ↗</a>
-  </div>
-</article>
+        <p class="stock-note">
+          Les prix et les disponibilités doivent être confirmés avant l'achat.
+        </p>
+      </div>
+    </section>
 
-<!-- PS4 -->
-<article class="card" data-category="ps4">
-  <div class="product-img">
-    <img src="https://simg.marwin.kz/media/catalog/product/cache/41deb699a7fea062a8915debbbb0442c/migrated/article/19764/46_tn3.jpg"
-    alt="Console Sony PlayStation 4 Pro">
-  </div>
-  <div class="card-content">
-    <h3>PlayStation 4</h3>
-    <span class="tag">POPULAIRE</span>
-    <div class="price">200 000 FCFA</div>
-    <p>Découvrez les grands jeux de la génération PS4.</p>
-    <a class="btn whatsapp order" href="#" data-product="PlayStation 4" data-price="200 000 FCFA">Commander ↗</a>
-  </div>
-</article>
+    <!-- AVANTAGES -->
+    <section id="avantages">
+      <div class="container">
+        <div class="heading">
+          <span class="gold-text">NOS ENGAGEMENTS</span>
+          <h2>Pourquoi nous choisir ?</h2>
+        </div>
 
-<!-- PS4 PRO -->
-<article class="card" data-category="ps4">
-  <div class="product-img">
-    <img src="https://simg.marwin.kz/media/catalog/product/cache/41deb699a7fea062a8915debbbb0442c/migrated/article/19764/46_tn3.jpg"
-    alt="Console Sony PlayStation 4 Pro">
-  </div>
-  <div class="card-content">
-    <h3>PlayStation 4 Pro</h3>
-    <span class="tag">VERSION PRO</span>
-    <div class="price">250 000 FCFA</div>
-    <p>Une version plus puissante pour profiter de vos jeux.</p>
-    <a class="btn whatsapp order" href="#" data-product="PlayStation 4 Pro" data-price="250 000 FCFA">Commander ↗</a>
-  </div>
-</article>
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon">🎮</div>
+            <h3>Choix de consoles</h3>
+            <p>Différents modèles PlayStation selon vos préférences.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Commande facile</h3>
+            <p>Commandez directement depuis votre téléphone sur WhatsApp.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">💬</div>
+            <h3>Contactez-nous directement</h3>
+            <p>Posez vos questions et obtenez des informations avant votre achat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<!-- PS5 PRO -->
-<article class="card" data-category="ps5">
-  <div class="product-img">
-    <img src="https://img.pccomponentes.com/articles/1085/10857444/1213-sony-playstation-5-pro-af431dc4-ccae-48cb-be4e-a9f19974d7d2.jpg"
-    alt="Console Sony PlayStation 5 Pro">
-  </div>
-  <div class="card-content">
-    <h3>PlayStation 5 Pro</h3>
-    <span class="tag">NOUVELLE GÉNÉRATION</span>
-    <div class="price">550 000 FCFA</div>
-    <p>Découvrez une expérience gaming de nouvelle génération.</p>
-    <a class="btn whatsapp order" href="#" data-product="PlayStation 5 Pro" data-price="550 000 FCFA">Commander ↗</a>
-  </div>
-</article>
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact">
+          <span class="gold-text">CONTACTEZ-NOUS</span>
+          <h2>Votre prochaine console vous attend !</h2>
+          <p>Une question ? Une commande ? Nous sommes disponibles sur WhatsApp.</p>
+          <a
+            href="https://wa.me/22660489683?text=Bonjour%20Univers%20de%20Gamer"
+            target="_blank"
+            rel="noopener"
+            class="btn whatsapp"
+          >
+            WhatsApp : 60 48 96 83
+          </a>
+          <p class="location-note">📍 Sarfalao, Bobo-Dioulasso, Burkina Faso</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-</div>
+  <footer>
+    <div class="container">
+      <p>© 2026 Univers de Gamer</p>
+      <p>Consoles • Jeux vidéo • Passion</p>
+      <p>WhatsApp : +226 60 48 96 83</p>
+    </div>
+  </footer>
 
-<p style="text-align:center;color:var(--gold);margin-top:22px;font-size:13px">
-Les prix et les disponibilités doivent être confirmés avant achat.
-</p>
-
-</div>
-</section>
-
-<!-- AVANTAGES -->
-<section id="avantages">
-<div class="container">
-<div class="heading">
-  <span class="gold-text">NOS ENGAGEMENTS</span>
-  <h2>Pourquoi nous choisir ?</h2>
-</div>
-
-<div class="features">
-  <div class="feature">
-    <div class="feature-icon">🎮</div>
-    <h3>Choix de consoles</h3>
-    <p>Différents modèles PlayStation selon vos préférences.</p>
-  </div>
-  <div class="feature">
-    <div class="feature-icon">📱</div>
-    <h3>Commande facile</h3>
-    <p>Commandez directement depuis votre téléphone sur WhatsApp.</p>
-  </div>
-  <div class="feature">
-    <div class="feature-icon">🤝</div>
-    <h3>Contact direct</h3>
-    <p>Posez vos questions et obtenez des informations avant votre achat.</p>
-  </div>
-</div>
-</div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-<div class="container">
-<div class="contact">
-  <span class="gold-text">CONTACTEZ-NOUS</span>
-  <h2>Votre prochaine console vous attend !</h2>
-  <p>Une question ? Une commande ? Nous sommes disponibles sur WhatsApp.</p>
-  <a class="btn whatsapp" href="https://wa.me/22660489683?text=Bonjour%20Univers%20de%20Gamer">
-    WhatsApp : 60 48 96 83 ↗
+  <a
+    href="https://wa.me/22660489683?text=Bonjour%20Univers%20de%20Gamer"
+    target="_blank"
+    rel="noopener"
+    class="floating"
+    aria-label="Contacter Univers de Gamer sur WhatsApp"
+  >
+    💬
   </a>
-  <p>📍 Sarfalao, Bobo-Dioulasso, Burkina Faso</p>
-</div>
-</div>
-</section>
 
-</main>
+  <script>
+    // MENU MOBILE
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
 
-<footer>
-  <div class="container">
-    <p>© 2026 Univers de Gamer</p>
-    <p>Consoles • Gaming • Passion</p>
-    <p>WhatsApp : +226 60 48 96 83</p>
-  </div>
-</footer>
-
-<a class="float"
-href="https://wa.me/22660489683?text=Bonjour%20Univers%20de%20Gamer"
-aria-label="Contacter Univers de Gamer sur WhatsApp">☏</a>
-
-<script>
-// MENU MOBILE
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-});
-
-navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-  });
-});
-
-// FILTRES DES CONSOLES
-const filters = document.querySelectorAll(".filter");
-const products = document.querySelectorAll(".card");
-
-filters.forEach(button => {
-  button.addEventListener("click", () => {
-    filters.forEach(b => b.classList.remove("active"));
-    button.classList.add("active");
-
-    const category = button.dataset.filter;
-
-    products.forEach(product => {
-      product.hidden =
-        category !== "all" &&
-        product.dataset.category !== category;
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
     });
-  });
-});
 
-// COMMANDES WHATSAPP
-const whatsappNumber = "22660489683";
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+      link.addEventListener("click", () => {
 
-document.querySelectorAll(".order").forEach(button => {
-  button.addEventListener("click", event => {
-    event.preventDefault();
-
-    const product = button.dataset.product;
-    const price = button.dataset.price;
-
-    const message =
-      "Bonjour Univers de Gamer ! Je souhaite commander : " +
-      product + " au prix de " + price +
-      ". Est-ce disponible ?";
-
-    const url =
-      "https://wa.me/" + whatsappNumber +
-      "?text=" + encodeURIComponent(message);
-
-    window.open(url, "_blank");
-  });
-});
-</script>
-
-</body>
-</html>
+  
